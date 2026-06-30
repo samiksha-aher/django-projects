@@ -1,0 +1,622 @@
+/* ===================================
+   THE READING ROOM - BEST SELLERS PAGE
+=================================== */
+
+
+.best-page{
+
+    background:#f5f3ef;
+    min-height:100vh;
+    padding:70px 20px;
+
+}
+
+
+
+.best-container{
+
+    max-width:1200px;
+    margin:auto;
+
+}
+
+
+
+
+/* ==================
+   HERO SECTION
+================== */
+
+
+.best-hero{
+
+    background:white;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:45px;
+
+    align-items:center;
+
+    padding:45px;
+
+    border-radius:25px;
+
+    margin-bottom:50px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+
+}
+
+
+
+.hero-text h1{
+
+    color:#242936;
+
+    font-size:46px;
+
+    line-height:1.2;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.hero-text p{
+
+    color:#666;
+
+    font-size:17px;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.best-hero img{
+
+    width:100%;
+
+    height:360px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+}
+
+
+
+
+
+.explore-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#242936;
+
+    color:white;
+
+    padding:14px 30px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+
+.explore-btn:hover{
+
+    background:#ffd400;
+
+    color:#111;
+
+}
+
+
+
+
+
+
+/* ==================
+ CATEGORY SECTION
+================== */
+
+
+.category-box{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:22px;
+
+    margin-bottom:55px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+
+
+.category-box h2{
+
+    text-align:center;
+
+    color:#242936;
+
+    font-size:30px;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.category-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+    text-align:center;
+
+}
+
+
+
+.category-grid div{
+
+    background:#f8f7f4;
+
+    padding:25px 15px;
+
+    border-radius:15px;
+
+}
+
+
+
+.category-grid h3{
+
+    color:#242936;
+
+    margin:10px 0;
+
+}
+
+
+
+.category-grid p{
+
+    color:#666;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+}
+
+
+
+
+
+
+
+/* ==================
+ BOOK SECTION
+================== */
+
+
+.section-title{
+
+    text-align:center;
+
+    color:#242936;
+
+    font-size:38px;
+
+    margin-bottom:35px;
+
+}
+
+
+
+
+
+.book-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:28px;
+
+}
+
+
+
+
+
+.book-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+
+    display:flex;
+
+    flex-direction:column;
+
+    transition:.3s;
+
+}
+
+
+
+.book-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+
+
+
+.book-card img{
+
+    width:100%;
+
+    height:300px;
+
+    object-fit:cover;
+
+}
+
+
+
+
+
+.book-info{
+
+    padding:22px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    flex:1;
+
+}
+
+
+
+.book-info h3{
+
+    color:#242936;
+
+    font-size:21px;
+
+    margin:12px 0 8px;
+
+}
+
+
+
+
+
+.book-info p{
+
+    color:#666;
+
+    line-height:1.6;
+
+    font-size:14px;
+
+}
+
+
+
+
+
+.author{
+
+    color:#888 !important;
+
+    font-weight:500;
+
+}
+
+
+
+
+
+.tag{
+
+    display:inline-block;
+
+    width:max-content;
+
+    background:#ffd400;
+
+    color:#111;
+
+    padding:5px 14px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+
+
+
+
+.rating{
+
+    margin:12px 0;
+
+}
+
+
+
+
+
+.price{
+
+    color:#e63946 !important;
+
+    font-size:22px !important;
+
+    font-weight:bold;
+
+    margin-top:auto;
+
+}
+
+
+
+
+
+.cart-btn{
+
+    width:100%;
+
+    height:45px;
+
+    margin-top:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#242936;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+
+.cart-btn:hover{
+
+    background:#ffd400;
+
+    color:#111;
+
+}
+
+
+
+
+
+
+
+/* ==================
+ WHY SECTION
+================== */
+
+
+.why-box{
+
+    background:white;
+
+    padding:40px;
+
+    margin-top:60px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+}
+
+
+
+.why-box h2{
+
+    color:#242936;
+
+    font-size:30px;
+
+}
+
+
+
+.why-box p{
+
+    color:#666;
+
+    max-width:800px;
+
+    margin:15px auto 35px;
+
+    line-height:1.8;
+
+}
+
+
+
+
+
+.why-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+}
+
+
+
+.why-grid div{
+
+    background:#f8f7f4;
+
+    padding:25px;
+
+    border-radius:15px;
+
+}
+
+
+
+.why-grid h3{
+
+    color:#242936;
+
+    font-size:18px;
+
+}
+
+
+
+
+
+
+
+/* ==================
+ RESPONSIVE
+================== */
+
+
+@media(max-width:1000px){
+
+
+.best-hero{
+
+    grid-template-columns:1fr;
+
+}
+
+
+
+.book-grid{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+
+
+.category-grid,
+.why-grid{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+
+}
+
+
+
+
+
+@media(max-width:600px){
+
+
+.best-page{
+
+    padding:40px 15px;
+
+}
+
+
+
+.hero-text h1{
+
+    font-size:32px;
+
+}
+
+
+
+.book-grid,
+.category-grid,
+.why-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+
+
+.best-hero{
+
+    padding:25px;
+
+}
+
+
+.best-hero img{
+
+    height:260px;
+
+}
+
+
+}

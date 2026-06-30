@@ -1,0 +1,80 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="auth-container">
+  <div class="auth-box">
+    <div class="top-bar">
+      <div class="brand">📖 The Reading Room</div>
+
+      <div class="menu">☰</div>
+    </div>
+
+    <h2>Welcome Back!</h2>
+
+    <p class="auth-subtitle">Login to your account</p>
+
+    {% if messages %} {% for message in messages %}
+
+    <div class="message">{{message}}</div>
+
+    {% endfor %} {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label> Email </label>
+
+      <input
+        type="email"
+        name="email"
+        placeholder="john.doe@example.com"
+        required
+      />
+
+      <div class="password-label">
+        <label> Password </label>
+
+        <a href="{% url 'password_reset' %}">
+        Forgot Password?
+        </a>
+      </div>
+
+      <div class="password-box">
+        <input
+          type="password"
+          name="password"
+          id="loginPassword"
+          placeholder="********"
+          required
+        />
+
+        <i
+          class="fa-solid fa-eye-slash eye"
+          onclick="showPassword('loginPassword', this)"
+        >
+        </i>
+      </div>
+
+      <button class="primary-btn">Login</button>
+    </form>
+
+    <p class="bottom-link">
+      Don't have an account?
+
+      <a href="{% url 'register' %}"> Register </a>
+    </p>
+
+    <div class="or">
+      <span>or</span>
+    </div>
+
+    <p class="login-text">Login with</p>
+
+    <div class="social">
+      <button type="button" class="social-btn">🌐 Google</button>
+
+      <button type="button" class="social-btn">f Facebook</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+
+
+
+<h2 class="page-title">
+
+Search Results for "{{query}}"
+
+</h2>
+
+
+
+
+<div class="book-grid">
+
+
+
+{% for book in books %}
+
+
+
+
+<div class="book-card">
+
+
+
+<img src="{{book.image.url}}">
+
+
+
+<h3>
+
+{{book.title}}
+
+</h3>
+
+
+
+<p>
+
+{{book.author}}
+
+</p>
+
+
+
+<p>
+
+{{book.category}}
+
+</p>
+
+
+
+<h4>
+
+₹{{book.price}}
+
+</h4>
+
+
+
+<a 
+href="{% url 'detail' book.id %}"
+class="view-btn">
+
+
+View Book
+
+
+</a>
+
+
+
+</div>
+
+
+
+
+{% empty %}
+
+
+
+<h3>
+
+No books found
+
+</h3>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% endblock %}

@@ -1,0 +1,376 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<section class="best-page">
+
+
+<div class="best-container">
+
+
+
+<!-- HERO -->
+
+<div class="best-hero">
+
+
+<div class="hero-text">
+
+
+<h1>
+Best Sellers Collection
+</h1>
+
+
+<p>
+
+Discover books loved by thousands of readers.
+Explore trending novels, inspiring stories,
+and top-rated books from The Reading Room.
+
+</p>
+
+
+<a href="#books" class="explore-btn">
+
+Explore Books
+
+</a>
+
+
+</div>
+
+
+
+<img src="{% static 'images/best-sellers.jpg' %}">
+
+
+</div>
+
+
+
+
+
+
+<!-- CATEGORY -->
+
+
+<div class="category-box">
+
+
+<h2>
+Popular Categories
+</h2>
+
+
+
+<div class="category-grid">
+
+
+<div>
+
+<h3>📖 Fiction</h3>
+
+<p>
+Stories that create unforgettable journeys.
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3>💡 Self Growth</h3>
+
+<p>
+Books that improve your mindset.
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3>🔍 Mystery</h3>
+
+<p>
+Thrilling books full of suspense.
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3>🌎 Biography</h3>
+
+<p>
+Real stories of inspiring people.
+</p>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- BOOKS -->
+
+
+<h2 class="section-title" id="books">
+
+Trending Best Sellers
+
+</h2>
+
+
+
+
+
+<div class="book-grid">
+
+
+
+{% for book in books %}
+
+
+
+<div class="book-card">
+
+
+
+{% if book.image %}
+
+<img src="{{ book.image.url }}">
+
+{% else %}
+
+<img src="{% static 'images/default-book.jpg' %}">
+
+{% endif %}
+
+
+
+
+
+<div class="book-info">
+
+
+
+<span class="tag">
+
+Best Seller
+
+</span>
+
+
+
+
+<h3>
+
+{{ book.title }}
+
+</h3>
+
+
+
+
+<p class="author">
+
+{{ book.author }}
+
+</p>
+
+
+
+
+
+<div class="rating">
+
+⭐⭐⭐⭐⭐
+
+</div>
+
+
+
+
+
+<h3 class="price">
+
+₹{{ book.price }}
+
+</h3>
+
+
+
+
+
+<a href="{% url 'add_cart' book.id %}"
+class="cart-btn">
+
+Add to Cart
+
+</a>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+{% empty %}
+
+
+<div class="empty-books">
+
+
+<h2>
+No Best Seller Books Available
+</h2>
+
+
+<p>
+Add some books as best sellers from admin panel.
+</p>
+
+
+</div>
+
+
+{% endfor %}
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- WHY SECTION -->
+
+
+<div class="why-box">
+
+
+<h2>
+
+Why Readers Love Our Best Sellers?
+
+</h2>
+
+
+
+
+<p>
+
+These books are selected based on popularity,
+reader reviews, and trending choices.
+Find your next favorite read today.
+
+</p>
+
+
+
+
+
+<div class="why-grid">
+
+
+
+<div>
+
+<h3>
+🚚 Fast Delivery
+</h3>
+
+<p>
+Safe and quick delivery.
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3>
+⭐ Top Rated
+</h3>
+
+<p>
+Loved by readers.
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3>
+📚 Quality Collection
+</h3>
+
+<p>
+Carefully selected books.
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3>
+❤️ Reader Choice
+</h3>
+
+<p>
+Popular community picks.
+</p>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+{% endblock %}

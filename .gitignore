@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+*.log
+
+# Virtual Environment
+venv/
+env/
+
+# Environment variables
+.env
+
+# Media uploads
+media/
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+
+<div class="auth-container">
+
+
+<div class="auth-box">
+
+
+
+<div class="top-bar">
+
+    <div class="brand">
+        📖 The Reading Room
+    </div>
+
+
+    <div class="menu">
+        ☰
+    </div>
+
+</div>
+
+
+
+
+
+<h2>
+Create Account
+</h2>
+
+
+<p class="auth-subtitle">
+Register to continue
+</p>
+
+
+
+
+
+<form method="POST">
+
+{% csrf_token %}
+
+
+
+
+
+<label>
+Name
+</label>
+
+<input
+type="text"
+name="name"
+placeholder="John Doe"
+required>
+
+
+
+
+
+
+<label>
+Email
+</label>
+
+<input
+type="email"
+name="email"
+placeholder="john@example.com"
+required>
+
+
+
+
+
+
+<label>
+Password
+</label>
+
+
+<div class="password-box">
+
+
+<input
+type="password"
+name="password"
+id="registerPassword"
+placeholder="********"
+required>
+
+
+<i
+class="fa-solid fa-eye-slash eye"
+onclick="showPassword('registerPassword', this)">
+</i>
+
+
+</div>
+
+
+
+
+
+
+
+
+<label>
+Confirm Password
+</label>
+
+
+<div class="password-box">
+
+
+<input
+type="password"
+name="confirm_password"
+id="confirmPassword"
+placeholder="********"
+required>
+
+
+<i
+class="fa-solid fa-eye-slash eye"
+onclick="showPassword('confirmPassword', this)">
+</i>
+
+
+</div>
+
+
+
+
+
+
+
+<button 
+type="submit"
+class="primary-btn">
+
+
+Register
+
+
+</button>
+
+
+
+
+
+</form>
+
+
+
+
+
+
+
+<p class="bottom-link">
+
+Already have an account?
+
+
+<a href="{% url 'login' %}">
+Login
+</a>
+
+
+</p>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+{% endblock %}

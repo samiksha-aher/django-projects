@@ -1,0 +1,94 @@
+{% load static %}
+
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Social Media -->
+    <div class="footer-section social">
+      <h3>Follow us on our Social Media</h3>
+
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+
+      <ul>
+        
+        <li>
+          <a href="{% url 'about-us' %}"> About Us </a>
+        </li>
+        
+        <li>
+    <a href="{% url 'contact-us' %}">
+        Contact Us
+    </a>
+</li>
+
+
+        <li>
+          <a href="{% url 'refund-policy' %}"> Return & Replacement </a>
+        </li>
+        
+        <li>
+
+    <a href="{% url 'privacy-policy' %}">
+        Privacy Policy
+    </a>
+</li>
+
+      </ul>
+    </div>
+
+    <!-- About -->
+    <div class="footer-section about">
+      <h3>About the shop</h3>
+
+      <p>
+        Welcome to The Reading Room, your ultimate destination for all things
+        books! We are passionate book lovers dedicated to connecting readers
+        with a diverse selection of titles, from bestsellers to hidden gems. Our
+        curated collection spans various genres, ensuring there's something for
+        everyone.
+      </p>
+    </div>
+
+    <!-- Logo -->
+
+    <div class="footer-brand">
+      <i class="fa-solid fa-book-open"></i>
+
+      <div>
+        <h2>The Reading Room</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Footer -->
+
+  <div class="footer-bottom">
+    <div class="payment">
+      <div>VISA</div>
+      <div class="master">●●</div>
+      <div>AMEX</div>
+      <div> Pay</div>
+    </div>
+
+    <p>
+      © 2026, The Reading Room Powered by Django
+      <span>•</span>
+      Refund policy
+      <span>•</span>
+      Privacy policy
+      <span>•</span>
+      Terms of service
+      <span>•</span>
+      Shipping policy
+      <span>•</span>
+      Contact information
+    </p>
+  </div>
+</footer>

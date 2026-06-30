@@ -1,0 +1,409 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+
+
+<div class="books-page">
+
+
+
+<!-- FILTER SIDEBAR -->
+
+<aside class="sidebar">
+
+
+<h3>
+Categories
+</h3>
+
+
+
+<a href="{% url 'books' %}">
+All Categories
+</a>
+
+
+
+{% for cat in categories %}
+
+<a href="?category={{cat}}">
+
+{{cat}}
+
+</a>
+
+{% endfor %}
+
+
+
+
+
+<hr>
+
+
+
+
+<h3>
+Filter By Price
+</h3>
+
+
+
+<form method="GET">
+
+
+{% if request.GET.category %}
+
+<input 
+type="hidden"
+name="category"
+value="{{request.GET.category}}">
+
+{% endif %}
+
+
+
+
+<input 
+type="range"
+name="price"
+min="100"
+max="2000"
+value="{{request.GET.price|default:'2000'}}"
+class="range"
+oninput="priceValue.innerHTML=this.value">
+
+
+
+<p>
+
+₹100 - ₹
+
+<span id="priceValue">
+
+{{request.GET.price|default:'2000'}}
+
+</span>
+
+</p>
+
+
+
+
+<button type="submit">
+
+Apply
+
+</button>
+
+
+</form>
+
+
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+<!-- BOOK SECTION -->
+
+
+<section class="book-area">
+
+
+
+
+
+<div class="book-header">
+
+
+
+<div>
+
+
+<p>
+Home / Books
+</p>
+
+
+<h2>
+All Books
+</h2>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="sorting">
+
+
+
+<form method="GET">
+
+
+
+{% if request.GET.category %}
+
+<input 
+type="hidden"
+name="category"
+value="{{request.GET.category}}">
+
+{% endif %}
+
+
+
+
+{% if request.GET.price %}
+
+<input 
+type="hidden"
+name="price"
+value="{{request.GET.price}}">
+
+{% endif %}
+
+
+
+
+<select 
+name="sort"
+onchange="this.form.submit()">
+
+
+
+<option value="">
+Sort By
+</option>
+
+
+
+<option 
+value="low"
+{% if request.GET.sort == "low" %}
+selected
+{% endif %}
+>
+
+Price Low
+
+</option>
+
+
+
+
+<option 
+value="high"
+{% if request.GET.sort == "high" %}
+selected
+{% endif %}
+>
+
+Price High
+
+</option>
+
+
+
+
+
+<option 
+value="new"
+{% if request.GET.sort == "new" %}
+selected
+{% endif %}
+>
+
+Newest
+
+</option>
+
+
+
+
+<option 
+value="old"
+{% if request.GET.sort == "old" %}
+selected
+{% endif %}
+>
+
+Oldest
+
+</option>
+
+
+
+
+<option 
+value="name"
+{% if request.GET.sort == "name" %}
+selected
+{% endif %}
+>
+
+Book Name
+
+</option>
+
+
+
+</select>
+
+
+
+</form>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="book-grid">
+
+
+
+
+
+
+{% for book in books %}
+
+
+
+
+
+<div class="book-card">
+
+
+
+
+
+<a href="{% url 'detail' book.id %}">
+
+
+
+<img src="{{book.image.url}}">
+
+
+
+
+
+<h4>
+
+{{book.title}}
+
+</h4>
+
+
+
+
+<p>
+
+{{book.author}}
+
+</p>
+
+
+
+<h3>
+
+₹{{book.price}}
+
+</h3>
+
+
+
+</a>
+
+
+
+
+
+<a 
+href="{% url 'add_cart' book.id %}"
+class="cart-btn">
+
+Add To Cart
+
+</a>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+{% empty %}
+
+
+
+
+<h2>
+
+No books found
+
+</h2>
+
+
+
+
+{% endfor %}
+
+
+
+
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+</div>
+
+
+
+
+
+{% endblock %}

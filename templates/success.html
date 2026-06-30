@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="success-page">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+
+        <h1>
+            Order Placed Successfully!
+        </h1>
+
+
+        <p class="success-message">
+            Thank you for your purchase. Your order has been confirmed.
+        </p>
+
+
+        <div class="order-details">
+
+            <div>
+                <span>Order ID</span>
+                <b>{{ order.order_id }}</b>
+            </div>
+
+
+            <div>
+                <span>Total Amount</span>
+                <b>₹{{ order.total_amount }}</b>
+            </div>
+
+
+            <div>
+                <span>Status</span>
+                <b>{{ order.status }}</b>
+            </div>
+
+        </div>
+
+
+        <a href="/" class="home-btn">
+            Continue Shopping
+        </a>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

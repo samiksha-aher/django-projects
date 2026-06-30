@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+
+<div class="orders-page">
+
+<h1>
+My Orders
+</h1>
+
+
+{% for order in orders %}
+
+
+<div class="order-card">
+
+
+<h3>
+Order ID: {{order.order_id}}
+</h3>
+
+
+<p>
+Date:
+{{order.created_at}}
+</p>
+
+
+<p>
+Status:
+<b>{{order.status}}</b>
+</p>
+
+
+<p>
+Total:
+₹{{order.total_amount}}
+</p>
+
+
+<hr>
+
+
+<h4>
+Items
+</h4>
+
+
+{% for item in order.items.all %}
+
+<p>
+
+{{item.book.title}}
+
+×
+
+{{item.quantity}}
+
+-
+₹{{item.price}}
+
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% empty %}
+
+
+<h3>
+No Orders Found
+</h3>
+
+
+{% endfor %}
+
+
+</div>
+
+
+{% endblock %}

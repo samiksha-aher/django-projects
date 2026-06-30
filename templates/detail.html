@@ -1,0 +1,573 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+
+
+<div class="detail-container">
+
+
+
+<!-- IMAGE -->
+
+<div class="detail-image">
+
+
+<img 
+src="{{book.image.url}}"
+alt="{{book.title}}">
+
+
+</div>
+
+
+
+
+
+
+
+<!-- DETAILS -->
+
+
+<div class="detail-info">
+
+
+
+<h1>
+
+{{book.title}}
+
+</h1>
+
+
+
+<h4>
+
+{{book.author}}
+
+</h4>
+
+
+
+
+
+<div class="stars">
+
+
+<span>
+★★★★★
+</span>
+
+
+<small>
+(1200 Reviews)
+</small>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="price-box">
+
+
+<h2>
+
+₹{{book.price}}
+
+</h2>
+
+
+
+<del>
+
+₹999
+
+</del>
+
+
+
+<b>
+
+17% OFF
+
+</b>
+
+
+
+</div>
+
+
+
+
+
+
+
+<p class="desc">
+
+
+{{book.description}}
+
+
+</p>
+
+
+
+
+
+
+
+
+<div class="book-meta">
+
+
+
+<p>
+
+<b>
+Category:
+</b>
+
+{{book.category}}
+
+</p>
+
+
+
+
+
+<p>
+
+<b>
+Availability:
+</b>
+
+
+<span class="stock">
+
+In Stock
+
+</span>
+
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- QUANTITY -->
+
+
+
+<div class="quantity-box">
+
+
+<b>
+Quantity:
+</b>
+
+
+
+
+<button 
+type="button"
+onclick="decreaseQty()">
+
+-
+
+</button>
+
+
+
+
+
+<span id="quantity">
+
+1
+
+</span>
+
+
+
+
+
+<button 
+type="button"
+onclick="increaseQty()">
+
++
+
+</button>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- BUTTONS -->
+
+
+
+<div class="detail-buttons">
+
+
+<a 
+href="{% url 'add_cart' book.id %}"
+class="cart-btn">
+
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+Add To Cart
+
+
+</a>
+
+
+<!-- BUY NOW BUTTON -->
+
+{% if user.is_authenticated %}
+
+<a href="{% url 'checkout' %}" class="buy-btn">
+Buy Now
+</a>
+
+
+{% else %}
+
+<a href="{% url 'login' %}?next={% url 'checkout' %}"
+class="buy-btn">
+
+Login to Buy
+
+</a>
+
+
+{% endif %}
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- DELIVERY BOX -->
+
+
+<div class="service-box">
+
+
+
+<div>
+
+
+<i class="fa-solid fa-truck"></i>
+
+
+<h4>
+Free Delivery
+</h4>
+
+
+<p>
+Orders above ₹499
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+
+<i class="fa-solid fa-rotate"></i>
+
+
+<h4>
+Easy Return
+</h4>
+
+
+<p>
+10 days return policy
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div>
+
+
+<i class="fa-solid fa-lock"></i>
+
+
+<h4>
+Secure Payment
+</h4>
+
+
+<p>
+100% secure payment
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- ONLY DESCRIPTION -->
+
+
+<div class="detail-tabs">
+
+
+<button class="active">
+
+Description
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="tab-content">
+
+
+<h3>
+
+About this book
+
+</h3>
+
+
+
+<p>
+
+{{book.description}}
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+let quantity = 1;
+
+
+
+
+
+function increaseQty(){
+
+
+quantity++;
+
+
+document.getElementById("quantity").innerHTML = quantity;
+
+
+}
+
+
+
+
+
+
+function decreaseQty(){
+
+
+
+if(quantity > 1){
+
+
+quantity--;
+
+
+}
+
+
+
+document.getElementById("quantity").innerHTML = quantity;
+
+
+
+}
+
+
+
+
+
+
+
+function addToCart(book){
+
+
+let count =
+document.getElementById("cartCount");
+
+
+
+let value =
+parseInt(count.innerHTML);
+
+
+
+count.innerHTML = value + 1;
+
+
+
+showToast(
+book + " added to cart"
+);
+
+
+
+}
+
+
+
+
+
+
+
+function buyNow(){
+
+
+showToast(
+"Proceeding to checkout"
+);
+
+
+
+setTimeout(function(){
+
+
+window.location.href="/checkout/";
+
+
+
+},1000);
+
+
+
+}
+
+
+
+
+
+
+
+function showToast(message){
+
+
+
+let toast =
+document.getElementById("toast");
+
+
+
+toast.innerHTML = message;
+
+
+
+toast.classList.add("show");
+
+
+
+setTimeout(()=>{
+
+
+toast.classList.remove("show");
+
+
+},2000);
+
+
+
+}
+
+
+
+</script>
+
+
+
+
+
+
+{% endblock %}

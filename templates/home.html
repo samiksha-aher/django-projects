@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<!-- HERO -->
+
+
+<section class="hero">
+
+
+<div class="hero-text">
+
+
+<h1>
+
+Find Your Next
+
+<span>
+Great Read
+</span>
+
+
+</h1>
+
+
+<p>
+
+Explore thousands of books across all genres and categories.
+
+</p>
+
+
+
+<a href="/books/" 
+class="shop-btn">
+
+Shop Now
+
+</a>
+
+
+
+</div>
+
+
+
+<div class="hero-image">
+
+
+<img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f">
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- FEATURES -->
+
+
+<div class="features">
+
+
+<div>
+<i class="fa-solid fa-truck"></i>
+
+<b>
+Free Delivery
+</b>
+
+<small>
+Orders above ₹499
+</small>
+
+</div>
+
+
+
+<div>
+
+<i class="fa-solid fa-rotate"></i>
+
+<b>
+Easy Returns
+</b>
+
+<small>
+10 days return policy
+</small>
+
+</div>
+
+
+
+<div>
+
+<i class="fa-solid fa-lock"></i>
+
+<b>
+Secure Payment
+</b>
+
+<small>
+100% secure payment
+</small>
+
+</div>
+
+
+
+<div>
+
+<i class="fa-solid fa-headset"></i>
+
+<b>
+24/7 Support
+</b>
+
+<small>
+We are here to help
+</small>
+
+</div>
+
+
+</div>
+
+
+
+
+<!-- CATEGORY -->
+
+
+<section class="new-section">
+
+<h2>Featured Categories</h2>
+
+
+
+
+
+<div class="category-cards">
+
+
+<a href="{% url 'books' %}?category=Fiction">
+
+<div class="category-card">
+
+📚
+
+<h3>
+Fiction
+</h3>
+
+</div>
+
+</a>
+
+<a href="{% url 'books' %}?category=Programming">
+
+<div class="category-card">
+
+💻
+
+<h3>
+Programming
+</h3>
+
+</div>
+
+</a>
+
+
+<a href="{% url 'books' %}?category=Self%20Help">
+
+<div class="category-card">
+
+🌱
+
+<h3>
+Self Help
+</h3>
+
+</div>
+
+</a>
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+<!-- BOOKS -->
+
+<section class="new-section">
+
+
+<h2>
+New Arrivals
+</h2>
+
+
+
+<div class="book-grid">
+
+
+{% for book in new_books %}
+
+
+<div class="book-card">
+
+
+<span class="new-badge">
+NEW
+</span>
+
+
+
+<img src="{{book.image.url}}">
+
+
+
+<h3>
+{{book.title}}
+</h3>
+
+
+
+<p>
+{{book.author}}
+</p>
+
+
+
+<h4>
+₹{{book.price}}
+</h4>
+
+
+
+<a 
+href="{% url 'detail' book.id %}"
+class="view-btn">
+
+View Book
+
+</a>
+
+
+
+</div>
+
+
+{% empty %}
+
+
+<h3>
+No new books available
+</h3>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+</section>
+
+{% endblock %}
